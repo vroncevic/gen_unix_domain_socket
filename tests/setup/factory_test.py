@@ -32,4 +32,4 @@ class TestGenUnixDomainSocketBundleFactory(unittest.TestCase):
             GenUnixDomainSocketBundleFactory.create_bundle(options)
 
     def test_get_version(self) -> None:
-        self.assertEqual(GenUnixDomainSocketBundleFactory.get_version(), '1.0.7')
+        self.assertEqual(GenUnixDomainSocketBundleFactory.get_version(), '1.0.8')

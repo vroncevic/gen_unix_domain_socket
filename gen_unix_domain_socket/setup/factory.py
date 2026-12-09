@@ -4,7 +4,7 @@
 Module
     factory.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     gen_unix_domain_socket is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -20,6 +20,8 @@ Info
 '''
 
 from __future__ import annotations
+
+from os.path import abspath, dirname, join
 
 from ats_utilities.base.setup.factory import BaseBundleFactory
 from ats_utilities.base.setup.bundle import BaseBundle
@@ -44,10 +46,10 @@ from gen_unix_domain_socket.infrastructure.command.gen_unix_domain_socket_comman
 from gen_unix_domain_socket.infrastructure.command.gen_unix_domain_socket_command_executor import GenUnixDomainSocketCommandExecutor
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/gen_unix_domain_socket'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/gen_unix_domain_socket'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/gen_unix_domain_socket/blob/dev/LICENSE'
-__version__ = '1.0.7'
+__version__ = '1.0.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -66,7 +68,10 @@ class GenUnixDomainSocketBundleFactory:
                 | get_version - Returns the factory version.
     '''
 
-    _info_file: str = 'gen_unix_domain_socket/infrastructure/config/gen_unix_domain_socket.cfg'
+    _info_file: str = join(
+        dirname(dirname(abspath(__file__))),
+        'infrastructure', 'config', 'gen_unix_domain_socket.cfg'
+    )
 
     @classmethod
     def create_bundle(cls, options: GenUnixDomainSocketBundleOptions | None = None) -> GenUnixDomainSocketBundle:
